@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多功能计时器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>⏰ 多功能计时器</h1>
+
+        <!-- 计时器模式切换 -->
+        <div class="mode-switch">
+            <button id="stopwatchMode" class="mode-btn active">秒表</button>
+            <button id="timerMode" class="mode-btn">倒计时</button>
+            <button id="pomodoroMode" class="mode-btn">番茄钟</button>
+        </div>
+
+        <!-- 秒表模式 -->
+        <div id="stopwatch" class="timer-mode">
+            <div class="display" id="stopwatchDisplay">00:00:00.00</div>
+            <div class="controls">
+                <button id="startStopwatch" class="btn start">开始</button>
+                <button id="pauseStopwatch" class="btn pause">暂停</button>
+                <button id="lapStopwatch" class="btn lap">计次</button>
+                <button id="resetStopwatch" class="btn reset">重置</button>
+            </div>
+            <div class="laps" id="stopwatchLaps"></div>
+        </div>
+
+        <!-- 倒计时模式 -->
+        <div id="timer" class="timer-mode hidden">
+            <div class="timer-input">
+                <div class="time-input">
+                    <label for="hours">小时</label>
+                    <input type="number" id="hours" min="0" max="23" value="0">
+                </div>
+                <div class="time-input">
+                    <label for="minutes">分钟</label>
+                    <input type="number" id="minutes" min="0" max="59" value="5">
+                </div>
+                <div class="time-input">
+                    <label for="seconds">秒</label>
+                    <input type="number" id="seconds" min="0" max="59" value="0">
+                </div>
+            </div>
+            <div class="display" id="timerDisplay">00:05:00</div>
+            <div class="controls">
+                <button id="startTimer" class="btn start">开始</button>
+                <button id="pauseTimer" class="btn pause">暂停</button>
+                <button id="resetTimer" class="btn reset">重置</button>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- 番茄钟模式 -->
+        <div id="pomodoro" class="timer-mode hidden">
+            <div class="pomodoro-input">
+                <div class="task-input">
+                    <label for="taskName">任务名称</label>
+                    <input type="text" id="taskName" placeholder="输入任务名称..." maxlength="50">
+                </div>
+                <div class="pomodoro-duration">
+                    <div class="time-preset">
+                        <button class="preset-btn active" data-minutes="25">25分钟</button>
+                        <button class="preset-btn" data-minutes="5">5分钟</button>
+                        <button class="preset-btn" data-minutes="15">15分钟</button>
+                        <button class="preset-btn" data-minutes="45">45分钟</button>
+                    </div>
+                    <div class="custom-time">
+                        <input type="number" id="customMinutes" min="1" max="60" value="25" placeholder="自定义分钟">
+                        <span>分钟</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="display" id="pomodoroDisplay">25:00</div>
+
+            <div class="pomodoro-status">
+                <div class="status-text" id="pomodoroStatus">准备开始</div>
+                <div class="session-count">第 <span id="sessionCount">0</span> 个番茄</div>
+            </div>
+
+            <div class="controls">
+                <button id="startPomodoro" class="btn start">开始</button>
+                <button id="pausePomodoro" class="btn pause">暂停</button>
+                <button id="resetPomodoro" class="btn reset">重置</button>
+            </div>
+
+            <div class="pomodoro-progress">
+                <div class="circular-progress">
+                    <svg class="progress-ring" width="200" height="200">
+                        <circle class="progress-ring__circle"
+                                stroke="#e2e8f0"
+                                stroke-width="8"
+                                fill="transparent"
+                                r="90"
+                                cx="100"
+                                cy="100"/>
+                        <circle class="progress-ring__progress"
+                                id="pomodoroProgressRing"
+                                stroke="url(#gradient)"
+                                stroke-width="8"
+                                fill="transparent"
+                                r="90"
+                                cx="100"
+                                cy="100"
+                                stroke-dasharray="565.48"
+                                stroke-dashoffset="565.48"/>
+                        <defs>
+                            <linearGradient id="gradient">
+                                <stop offset="0%" stop-color="#ff6b6b" />
+                                <stop offset="100%" stop-color="#ee5a52" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="progress-center">
+                        <div class="remaining-time" id="remainingPercent">100%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 任务记录列表 -->
+            <div class="pomodoro-records">
+                <h3>今日任务记录</h3>
+                <div class="records-list" id="pomodoroRecords">
+                    <!-- 动态添加任务记录 -->
+                </div>
+                <button id="clearRecords" class="btn reset">清空记录</button>
+            </div>
+        </div>
+        </div>
+
+        <!-- 音效控制 -->
+        <div class="sound-controls">
+            <label class="sound-toggle">
+                <input type="checkbox" id="soundToggle" checked>
+                <span>🔊 音效</span>
+            </label>
+            <div class="volume-control">
+                <label for="volumeSlider">音量</label>
+                <input type="range" id="volumeSlider" min="0" max="100" value="80">
+                <span id="volumeValue">80%</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
